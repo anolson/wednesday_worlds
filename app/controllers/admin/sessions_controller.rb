@@ -21,9 +21,11 @@ class Admin::SessionsController < Admin::AdminController
   private
 
   def sign_in(user)
+    # reset_session clears session[:return_to], so read it first.
+    return_to = session[:return_to]
     reset_session
     self.current_user = user.id
-    redirect_to_intended_path
+    redirect_to(return_to || admin_dashboard_path)
   end
 
   def sign_out
