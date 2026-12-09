@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 ruby '3.4.13'
 
-gem 'rails', '~> 7.2.4'
+gem 'rails', '~> 8.0.5'
 
 gem 'bcrypt'
 gem 'bootsnap', require: false
