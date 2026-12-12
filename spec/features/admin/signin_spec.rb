@@ -15,6 +15,17 @@ RSpec.feature "Visitor signs in" do
     expect_user_to_be_signed_in
   end
 
+  scenario "after being redirected from a protected page" do
+    create_user "user@example.com", "password"
+    visit new_admin_route_path
+    expect(page).to have_current_path(signin_path)
+
+    sign_in_with "user@example.com", "password"
+
+    expect_user_to_be_signed_in
+    expect(page).to have_current_path(new_admin_route_path)
+  end
+
   scenario "tries with invalid password" do
     create_user "user@example.com", "password"
     sign_in_with "user@example.com", "wrong_password"

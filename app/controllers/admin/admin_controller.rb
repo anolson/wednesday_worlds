@@ -18,11 +18,6 @@ class Admin::AdminController < ApplicationController
     user_session.current_user != nil
   end
 
-  def redirect_to_intended_path
-    session[:return_to] ? redirect_to(session[:return_to]) : redirect_to(admin_dashboard_path)
-    session[:return_to] = nil
-  end
-
   def user_session
     @user_session ||= UserSession.new(session)
   end
